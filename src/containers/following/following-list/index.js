@@ -19,6 +19,7 @@ import "./styles.css";
 
 const isTouch = "ontouchstart" in window || navigator.msMaxTouchPoints > 0;
 const clamp = (num, min, max) => Math.min(Math.max(num, min), max);
+const hotkeyOptions = { preventDefault: true };
 
 function FollowingList({ accountId }) {
   const rowsRef = React.useRef(null);
@@ -107,10 +108,24 @@ function FollowingList({ accountId }) {
     [setCursor, items.length, virtualizer]
   );
 
-  useHotkeys(["down", "j"], () => setCursorClamped(1), []);
-  useHotkeys(["shift+down", "shift+j"], () => setCursorClamped(5), []);
-  useHotkeys(["up", "k"], () => setCursorClamped(-1));
-  useHotkeys(["shift+up", "shift+k"], () => setCursorClamped(-5), []);
+  useHotkeys(["down", "j"], () => setCursorClamped(1), hotkeyOptions, [
+    setCursorClamped,
+  ]);
+  useHotkeys(
+    ["shift+down", "shift+j"],
+    () => setCursorClamped(5),
+    hotkeyOptions,
+    [setCursorClamped]
+  );
+  useHotkeys(["up", "k"], () => setCursorClamped(-1), hotkeyOptions, [
+    setCursorClamped,
+  ]);
+  useHotkeys(
+    ["shift+up", "shift+k"],
+    () => setCursorClamped(-5),
+    hotkeyOptions,
+    [setCursorClamped]
+  );
 
   if (isLoading)
     return (
