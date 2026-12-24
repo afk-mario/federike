@@ -64,10 +64,11 @@ function FollowingList({ accountId }) {
 
   const handleItemSelection = React.useCallback(
     ({ id, index, event }) => {
-      const { metaKey, shiftKey, ctrlKey } = event;
+      const { metaKey, shiftKey, ctrlKey, key } = event;
+      const isSpace = key === " " && !shiftKey;
       const newItems = new Set(selectedItems);
 
-      if (ctrlKey || metaKey || isTouch) {
+      if (ctrlKey || metaKey || isTouch || isSpace) {
         if (newItems.has(id)) {
           newItems.delete(id);
         } else {
