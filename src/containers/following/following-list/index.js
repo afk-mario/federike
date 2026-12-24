@@ -19,10 +19,11 @@ import "./styles.css";
 
 const isTouch = "ontouchstart" in window || navigator.msMaxTouchPoints > 0;
 const clamp = (num, min, max) => Math.min(Math.max(num, min), max);
+const hotkeyOptions = { preventDefault: true };
 
 function FollowingList({ accountId }) {
-  const parentRef = React.useRef(null);
-  const parentOffsetRef = React.useRef(0);
+  const rowsRef = React.useRef(null);
+  const [scrollMargin, setScrollMargin] = React.useState(0);
 
   const selectedItems = useListRouteState();
   const setSelectedItems = useListRouteUpdater();
@@ -36,14 +37,19 @@ function FollowingList({ accountId }) {
     },
   });
 
+  const isDSC = sort.includes("dsc");
+  const hasRows = !isLoading && items.length > 0;
+
   React.useLayoutEffect(() => {
-    parentOffsetRef.current = parentRef.current?.offsetTop ?? 0;
-  }, []);
+    if (!hasRows) return;
+    const { top } = rowsRef.current.getBoundingClientRect();
+    setScrollMargin(Math.round(top + window.scrollY));
+  }, [hasRows, isDSC]);
 
   const virtualizer = useWindowVirtualizer({
     count: items.length,
     estimateSize: () => 80,
-    scrollMargin: parentOffsetRef.current,
+    scrollMargin,
   });
 
   const handleDragStart = ({ id, index }) => {
@@ -58,10 +64,11 @@ function FollowingList({ accountId }) {
 
   const handleItemSelection = React.useCallback(
     ({ id, index, event }) => {
-      const { metaKey, shiftKey, ctrlKey } = event;
+      const { metaKey, shiftKey, ctrlKey, key } = event;
+      const isSpace = key === " " && !shiftKey;
       const newItems = new Set(selectedItems);
 
-      if (ctrlKey || metaKey || isTouch) {
+      if (ctrlKey || metaKey || isTouch || isSpace) {
         if (newItems.has(id)) {
           newItems.delete(id);
         } else {
@@ -102,10 +109,24 @@ function FollowingList({ accountId }) {
     [setCursor, items.length, virtualizer]
   );
 
-  useHotkeys(["down", "j"], () => setCursorClamped(1), []);
-  useHotkeys(["shift+down", "shift+j"], () => setCursorClamped(5), []);
-  useHotkeys(["up", "k"], () => setCursorClamped(-1));
-  useHotkeys(["shift+up", "shift+k"], () => setCursorClamped(-5), []);
+  useHotkeys(["down", "j"], () => setCursorClamped(1), hotkeyOptions, [
+    setCursorClamped,
+  ]);
+  useHotkeys(
+    ["shift+down", "shift+j"],
+    () => setCursorClamped(5),
+    hotkeyOptions,
+    [setCursorClamped]
+  );
+  useHotkeys(["up", "k"], () => setCursorClamped(-1), hotkeyOptions, [
+    setCursorClamped,
+  ]);
+  useHotkeys(
+    ["shift+up", "shift+k"],
+    () => setCursorClamped(-5),
+    hotkeyOptions,
+    [setCursorClamped]
+  );
 
   if (isLoading)
     return (
@@ -113,8 +134,6 @@ function FollowingList({ accountId }) {
         <Spinner />
       </div>
     );
-
-  const isDSC = sort.includes("dsc");
 
   if (rawItems.length === 0) {
     return (
@@ -140,9 +159,10 @@ function FollowingList({ accountId }) {
   }
 
   return (
-    <div className="c-following-lists | stack" ref={parentRef}>
+    <div className="c-following-lists | stack">
       {!isDSC ? <FollowingLoadMoreButton accountId={accountId} /> : null}
       <div
+        ref={rowsRef}
         style={{
           height: virtualizer.getTotalSize(),
           width: "100%",
@@ -163,7 +183,7 @@ function FollowingList({ accountId }) {
                 top: 0,
                 left: 0,
                 width: "100%",
-                transform: `translateY(${virtualRow.start}px)`,
+                transform: `translateY(${virtualRow.start - scrollMargin}px)`,
               }}
             >
               <FollowingRow

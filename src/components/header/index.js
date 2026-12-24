@@ -19,30 +19,45 @@ function Header() {
         <div className="routes-wrapper | cluster">
           {NODE_ENV === "development" ? (
             <>
-              <NavLink className="icon" to="following">
-                <span className="icon" aria-label="following">
+              <NavLink
+                className="icon"
+                to="following"
+                title="Following"
+                aria-label="Following"
+              >
+                <span className="icon" aria-hidden="true">
                   ↪
                 </span>
               </NavLink>
-              <NavLink className="icon" to="followers">
-                <span className="icon" aria-label="followers">
+              <NavLink
+                className="icon"
+                to="followers"
+                title="Followers"
+                aria-label="Followers"
+              >
+                <span className="icon" aria-hidden="true">
                   ↩
                 </span>
               </NavLink>
             </>
           ) : null}
-          <NavLink className="icon" to="about">
-            <span className="icon" aria-label="about">
+          <NavLink className="icon" to="about" title="About" aria-label="About">
+            <span className="icon" aria-hidden="true">
               Ⓘ
             </span>
           </NavLink>
-          <NavLink className="icon" to="help">
-            <span className="icon" aria-label="help">
+          <NavLink className="icon" to="help" title="Help" aria-label="Help">
+            <span className="icon" aria-hidden="true">
               
             </span>
           </NavLink>
-          <NavLink className="icon" to="settings">
-            <span className="icon" aria-label="settings">
+          <NavLink
+            className="icon"
+            to="settings"
+            title="Settings"
+            aria-label="Settings"
+          >
+            <span className="icon" aria-hidden="true">
               ◯
             </span>
           </NavLink>

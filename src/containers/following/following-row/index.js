@@ -57,6 +57,15 @@ function FollowingRow({
     [onItemSelection, id, index]
   );
 
+  const onKeyUp = React.useCallback(
+    (event) => {
+      if (event.key !== " " || event.target !== event.currentTarget) return;
+      event.preventDefault();
+      onItemSelection({ event, index, id });
+    },
+    [onItemSelection, id, index]
+  );
+
   React.useEffect(() => {
     if (cursor === index) {
       ref.current?.focus({ focusVisible: true });
@@ -75,6 +84,7 @@ function FollowingRow({
       ref={ref}
       className="c-following-row | cluster"
       onClick={onClick}
+      onKeyUp={onKeyUp}
       onFocus={() => {
         onItemFocus({ index, id });
       }}

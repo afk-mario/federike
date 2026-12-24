@@ -43,11 +43,11 @@ function Help() {
             </li>
             <li>
               There is some basic keyboard navigation using the{" "}
-              <strong>arrow keys</strong> or <strong>h</strong>/
-              <strong>j</strong>.
+              <strong>arrow keys</strong> or <strong>j</strong>/
+              <strong>k</strong>.
             </li>
             <li>
-              You can <strong>edit</strong> a list title by clicking the{" "}
+              You can <strong>rename</strong> a list by clicking the{" "}
               <strong>⁝</strong> icon next to the list name.
             </li>
             <li>

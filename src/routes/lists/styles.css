@@ -27,7 +27,12 @@
   height: min-content;
   position: sticky;
   top: var(--spacing-02);
-  overflow: hidden;
+  max-height: calc(100vh - var(--spacing-04));
+  overflow: hidden auto;
+}
+
+.r-lists .list-wrapper > * {
+  flex-shrink: 0;
 }
 
 .r-lists-list-header {
@@ -40,6 +45,9 @@
 
 .r-lists .c-list-list {
   border-top: var(--border);
+  flex-shrink: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .list-following-wrapper .c-message {
@@ -56,5 +64,9 @@
   .r-lists {
     display: flex;
     flex-flow: column;
+  }
+
+  .r-lists .list-wrapper {
+    max-height: none;
   }
 }
