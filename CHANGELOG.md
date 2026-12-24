@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.9](https://github.com/afk-mario/federike/compare/v0.1.8...v0.1.9) (2026-12-24)
+
+
+### Bug Fixes
+
+* add title for hover info ([477409f](https://github.com/afk-mario/federike/commit/477409f9240e2d6e015b38121931e258118b780e))
+* gap on virtual scroller ([6868d6a](https://github.com/afk-mario/federike/commit/6868d6acc1052d4d9ee9908ee047b2b08d5aa6e7))
+* keyboard navigation ([e97e617](https://github.com/afk-mario/federike/commit/e97e6179f851cb0b2a2a52b4f3937ec7512b569a))
+* optimistic ui on rename list and wording ([746eadb](https://github.com/afk-mario/federike/commit/746eadb365e79648a6a4e8f77074ac99564f7936))
+* scroll list sidebar ([9252afc](https://github.com/afk-mario/federike/commit/9252afc7a31f8b386ee36275841a87a238cd2c44))
+* space now adds to selection instead of replacing ([bc976cc](https://github.com/afk-mario/federike/commit/bc976ccff61a800547dddad05624c03f9106a034))
+
 ## [0.1.8](https://github.com/afk-mario/federike/compare/v0.1.7...v0.1.8) (2023-02-08)
 
 
