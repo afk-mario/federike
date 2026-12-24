@@ -27,7 +27,7 @@ function ListEditForm({ listId, title, onSuccess, children }) {
 
         queryClient.setQueryData(["list", variables.listId], (old) => ({
           ...old,
-          title,
+          title: variables.title,
         }));
 
         queryClient.setQueryData(["lists"], (old) =>
@@ -35,7 +35,7 @@ function ListEditForm({ listId, title, onSuccess, children }) {
             if (item.id === variables.listId) {
               return {
                 ...item,
-                title,
+                title: variables.title,
               };
             }
             return {
@@ -44,6 +44,10 @@ function ListEditForm({ listId, title, onSuccess, children }) {
           })
         );
         return { prevLists, prevList };
+      },
+      onError: (error, variables, context) => {
+        queryClient.setQueryData(["list", variables.listId], context?.prevList);
+        queryClient.setQueryData(["lists"], context?.prevLists);
       },
       onSettled: (res, context, variables) => {
         invalidate({ listId: variables.listId });
@@ -71,7 +75,7 @@ function ListEditForm({ listId, title, onSuccess, children }) {
       <footer className="c-list-edit-form-footer | cluster">
         {children}
         <button type="submit" disabled={mutation.isLoading}>
-          edit
+          rename
         </button>
       </footer>
     </form>

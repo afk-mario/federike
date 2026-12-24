@@ -47,7 +47,7 @@ function Help() {
               <strong>k</strong>.
             </li>
             <li>
-              You can <strong>edit</strong> a list title by clicking the{" "}
+              You can <strong>rename</strong> a list by clicking the{" "}
               <strong>⁝</strong> icon next to the list name.
             </li>
             <li>
