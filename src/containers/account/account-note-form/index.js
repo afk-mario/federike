@@ -6,16 +6,15 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useGetRelationship, useUpdateAccountNote } from "api/account";
 
 import Message from "components/message";
-import Spinner from "components/spinner";
 
 import "./styles.css";
 
 const MAX_LENGTH = 2000;
 
 function AccountNoteForm({ accountId, onCancel, onSuccess }) {
-  const { register, handleSubmit, setFocus } = useForm();
+  const { register, handleSubmit, setFocus, setValue } = useForm();
   const queryClient = useQueryClient();
-  const { data, error, isError, isFetching } = useGetRelationship({
+  const { data, error, isSuccess, isError, isFetching } = useGetRelationship({
     accountId,
     config: { refetchOnReconnect: false },
   });
@@ -29,27 +28,20 @@ function AccountNoteForm({ accountId, onCancel, onSuccess }) {
     },
   });
 
-  const isReady = !isFetching && !isError;
+  const [isReady, setIsReady] = React.useState(false);
+
+  React.useEffect(() => {
+    if (isReady || !isSuccess || isFetching) return;
+    setValue("comment", data?.note ?? "");
+    setIsReady(true);
+  }, [isReady, isSuccess, isFetching, data, setValue]);
 
   React.useEffect(() => {
     if (isReady) setFocus("comment");
   }, [isReady, setFocus]);
 
-  if (isFetching) {
-    return (
-      <div className="c-account-note-form-loading">
-        <Spinner />
-      </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <Message data-type="danger" role="alert">
-        <p>Failed to load the note: {error.message}</p>
-      </Message>
-    );
-  }
+  const isLoadError = !isReady && isError && !isFetching;
+  const isLoading = !isReady && !isLoadError;
 
   const onSubmit = ({ comment }) => {
     mutation.mutate({ accountId, comment });
@@ -60,15 +52,23 @@ function AccountNoteForm({ accountId, onCancel, onSuccess }) {
       className="c-account-note-form | stack"
       onSubmit={handleSubmit(onSubmit)}
     >
-      <textarea
-        className="redacted"
-        rows={4}
-        maxLength={MAX_LENGTH}
-        defaultValue={data?.note ?? ""}
-        placeholder="Only visible to you"
-        aria-label="Note"
-        {...register("comment")}
-      />
+      <label className="c-account-note-form-label | stack">
+        <span>Note</span>
+        <textarea
+          className="redacted"
+          rows={4}
+          maxLength={MAX_LENGTH}
+          placeholder={isLoading ? "Loading..." : "Only visible to you"}
+          disabled={!isReady}
+          aria-busy={isLoading}
+          {...register("comment")}
+        />
+      </label>
+      {isLoadError ? (
+        <Message data-type="danger" role="alert">
+          <p>Failed to load the note: {error.message}</p>
+        </Message>
+      ) : null}
       {mutation.isError ? (
         <Message data-type="danger" role="alert">
           {mutation.error.response?.status === 403 ? (
@@ -85,7 +85,7 @@ function AccountNoteForm({ accountId, onCancel, onSuccess }) {
         <button type="button" onClick={onCancel}>
           cancel
         </button>
-        <button type="submit" disabled={mutation.isLoading}>
+        <button type="submit" disabled={!isReady || mutation.isLoading}>
           save
         </button>
       </footer>

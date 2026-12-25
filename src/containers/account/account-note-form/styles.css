@@ -4,6 +4,12 @@
   border-radius: var(--border-radius);
 }
 
+.c-account-note-form-label {
+  --space: var(--spacing-q);
+
+  width: 100%;
+}
+
 .c-account-note-form textarea {
   width: 100%;
   resize: vertical;
@@ -14,17 +20,16 @@
   padding: var(--spacing-q) var(--spacing-01);
 }
 
+.c-account-note-form textarea:disabled {
+  color: var(--color-fg-alt);
+  cursor: not-allowed;
+}
+
 .c-account-note-form .c-message {
   width: 100%;
 }
 
 .c-account-note-form-footer {
-  justify-content: space-between;
+  justify-content: flex-end;
   width: 100%;
-}
-
-.c-account-note-form-loading {
-  display: flex;
-  justify-content: center;
-  padding: var(--spacing-02);
 }
