@@ -2,11 +2,14 @@
 import PropTypes from "prop-types";
 import * as HoverCard from "@radix-ui/react-hover-card";
 
+import AccountNote from "containers/account/account-note";
+
 import Time from "components/time";
 
 import "./styles.css";
 
 function FollowingAvatar({
+  accountId,
   avatar,
   username,
   note,
@@ -30,6 +33,8 @@ function FollowingAvatar({
           sideOffset={8}
           align="start"
         >
+          <AccountNote accountId={accountId} />
+
           <div
             className="c-following-row-avatar-note-content"
             dangerouslySetInnerHTML={{ __html: note }}
@@ -56,6 +61,7 @@ function FollowingAvatar({
 }
 
 FollowingAvatar.propTypes = {
+  accountId: PropTypes.string.isRequired,
   avatar: PropTypes.string,
   username: PropTypes.string.isRequired,
   note: PropTypes.string,

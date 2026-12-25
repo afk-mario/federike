@@ -1,18 +1,43 @@
+.c-following-row-wrapper {
+  position: relative;
+  margin-top: calc(-1 * var(--border-width));
+  background: var(--color-bg-alt);
+  border: var(--border);
+  transition: transform 0.1s ease;
+}
+
+.c-following-row-wrapper[data-is-current-cursor="true"] {
+  transform: translateX(var(--spacing-01));
+}
+
+.c-following-row-header {
+  display: flex;
+  align-items: stretch;
+}
+
+.c-following-row-wrapper[data-open="true"] .c-list-row-disclosure-button {
+  background-color: var(--color-bg);
+}
+
+.c-following-row-note,
+.c-following-row-note form {
+  background: var(--color-bg);
+}
+
 button.c-following-row {
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   padding: 0;
   gap: 0;
   text-align: left;
   color: inherit;
   background: var(--color-bg-alt);
   cursor: pointer;
-  margin-top: calc(-1 * var(--border-width));
   position: relative;
   flex-flow: row nowrap;
   outline: none;
-  border: var(--border);
+  border: none;
   border-radius: 0;
-  transition: transform 0.1s ease;
 }
 
 .c-following-row::before {
@@ -51,8 +76,10 @@ button.c-following-row {
 .c-following-row:focus {
   font-style: italic;
   font-variation-settings: "slnt" -10;
-  border-right: var(--border);
-  transform: translateX(var(--spacing-01));
+}
+
+.c-following-row-wrapper[data-open="true"] .c-following-row {
+  border-bottom: var(--border);
 }
 
 div.c-following-row-content {

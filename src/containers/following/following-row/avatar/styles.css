@@ -9,6 +9,10 @@
   max-width: 30ch;
 }
 
+.c-following-row-avatar-note-content > * + * {
+  margin-top: var(--spacing-02);
+}
+
 .c-following-row-avatar-note-footer {
   font-variant-numeric: tabular-nums;
   border-top: var(--border);
