@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import React from "react";
 import Message from "components/message";
 
@@ -8,10 +9,12 @@ import { useListRouteState } from "routes/lists/context";
 import Spinner from "components/spinner";
 
 import ListRow from "../list-row";
+import { listSortingOptions } from "../constants";
+import { getSortedLists } from "../helpers";
 
 import "./styles.css";
 
-function ListList() {
+function ListList({ sort }) {
   const selectedItems = useListRouteState();
   const { data, isLoading } = useGetLists();
 
@@ -37,15 +40,21 @@ function ListList() {
 
   return (
     <ul className="c-list-list | stack">
-      {data
-        .sort((a, b) => a.title > b.title)
-        .map((item) => {
-          return (
-            <ListRow key={item.id} {...item} selectedItems={selectedItems} />
-          );
-        })}
+      {getSortedLists(data, sort).map((item) => {
+        return (
+          <ListRow key={item.id} {...item} selectedItems={selectedItems} />
+        );
+      })}
     </ul>
   );
 }
+
+ListList.propTypes = {
+  sort: PropTypes.oneOf(listSortingOptions.map((item) => item.value)),
+};
+
+ListList.defaultProps = {
+  sort: listSortingOptions[0].value,
+};
 
 export default ListList;
