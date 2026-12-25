@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.11](https://github.com/afk-mario/federike/compare/v0.1.10...v0.1.11) (2026-12-25)
+
+
+### Features
+
+* support is-exclusive ([2a0ab3f](https://github.com/afk-mario/federike/commit/2a0ab3f726840ccb67e3a92b5aa6467ca8ba9ca8))
+
 ## [0.1.10](https://github.com/afk-mario/federike/compare/v0.1.9...v0.1.10) (2026-12-25)
 
 
