@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.10](https://github.com/afk-mario/federike/compare/v0.1.9...v0.1.10) (2026-12-25)
+
+
+### Features
+
+* sort lists ([8a7d4ab](https://github.com/afk-mario/federike/commit/8a7d4abfc4ed1f2a5fe7373a447d8bf2abaae625)), closes [#32](https://github.com/afk-mario/federike/issues/32)
+
+
+### Bug Fixes
+
+* mastodon not returning link when there is no more items ([367b984](https://github.com/afk-mario/federike/commit/367b98420b41afd78c31ead01157992920436f05)), closes [#31](https://github.com/afk-mario/federike/issues/31)
+
 ## [0.1.9](https://github.com/afk-mario/federike/compare/v0.1.8...v0.1.9) (2026-12-24)
 
 
