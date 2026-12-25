@@ -11,16 +11,16 @@ function FollowingLoadMoreButton({ accountId }) {
     },
   });
 
+  if (!hasNextPage) return null;
+
   return (
     <button
       className="c-following-load-more-button"
       type="button"
-      disabled={!hasNextPage || isFetchingNextPage}
+      disabled={isFetchingNextPage}
       onClick={fetchNextPage}
     >
-      {!isFetchingNextPage && hasNextPage ? "Load more" : null}
-      {!isFetchingNextPage && !hasNextPage ? "Nothing more to load" : null}
-      {isFetchingNextPage ? "Loading more" : null}
+      {isFetchingNextPage ? "Loading more" : "Load more"}
     </button>
   );
 }

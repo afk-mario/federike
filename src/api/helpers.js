@@ -12,10 +12,13 @@ export function parseLinkHeader(link) {
 
 export function getNextPageParam(lastPage) {
   const { link } = lastPage.headers;
+
+  if (!link) return undefined;
+
   const links = parseLinkHeader(link);
   const next = links.find((item) => item.rel === `rel="next"`);
 
-  if (!next) return null;
+  if (!next) return undefined;
 
   const params = {
     maxId: next.link.searchParams.get("max_id"),

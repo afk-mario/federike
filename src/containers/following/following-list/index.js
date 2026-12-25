@@ -30,7 +30,7 @@ function FollowingList({ accountId }) {
   const { sort, items, rawItems } = useFollowingState();
   const [cursor, setCursor] = React.useState(-1);
   const [lastSelectedIndex, setLastSelectedIndex] = React.useState(-1);
-  const { isLoading } = useGetFollowing({
+  const { isLoading, hasNextPage } = useGetFollowing({
     accountId,
     config: {
       enabled: accountId != null,
@@ -44,7 +44,7 @@ function FollowingList({ accountId }) {
     if (!hasRows) return;
     const { top } = rowsRef.current.getBoundingClientRect();
     setScrollMargin(Math.round(top + window.scrollY));
-  }, [hasRows, isDSC]);
+  }, [hasRows, isDSC, hasNextPage]);
 
   const virtualizer = useWindowVirtualizer({
     count: items.length,

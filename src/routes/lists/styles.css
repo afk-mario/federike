@@ -36,6 +36,8 @@
 }
 
 .r-lists-list-header {
+  align-items: center;
+  justify-content: space-between;
   padding: var(--spacing-01) var(--spacing-02) 0 var(--spacing-02);
 }
 
