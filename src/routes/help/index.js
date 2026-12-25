@@ -42,9 +42,19 @@ function Help() {
               accounts selected.
             </li>
             <li>
+              You can <strong>edit</strong> an account personal{" "}
+              <strong>note</strong> by clicking the <strong>⁝</strong> icon next
+              to its name. Then note will show up when you hover the account
+              avatar.
+            </li>
+            <li>
               There is some basic keyboard navigation using the{" "}
               <strong>arrow keys</strong> or <strong>j</strong>/
               <strong>k</strong>.
+            </li>
+            <li>
+              You can use the <strong>space</strong> key to{" "}
+              <strong>select</strong> the idented row
             </li>
             <li>
               You can <strong>rename</strong> a list by clicking the{" "}
