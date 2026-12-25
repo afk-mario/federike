@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.12](https://github.com/afk-mario/federike/compare/v0.1.11...v0.1.12) (2026-12-25)
+
+
+### Features
+
+* allow to edit the note of a user ([87b2467](https://github.com/afk-mario/federike/commit/87b2467f3f0e8c32a6f437f08c34ebbc21092698))
+* show note on avatar hover and get ready for form ([7052c6e](https://github.com/afk-mario/federike/commit/7052c6ed6bea441c6a83dd04c168eeb3e82b61d4))
+
+
+### Bug Fixes
+
+* note content margins ([775ffa1](https://github.com/afk-mario/federike/commit/775ffa18420a87d5ef421e5c6fdfaac9ada7372f))
+
 ## [0.1.11](https://github.com/afk-mario/federike/compare/v0.1.10...v0.1.11) (2026-12-25)
 
 

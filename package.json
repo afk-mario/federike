@@ -1,6 +1,6 @@
 {
   "name": "federike",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "private": true,
   "dependencies": {
     "@radix-ui/react-collapsible": "^1.0.1",
