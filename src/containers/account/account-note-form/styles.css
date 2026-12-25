@@ -1,0 +1,30 @@
+.c-account-note-form {
+  --space: var(--spacing-01);
+
+  border-radius: var(--border-radius);
+}
+
+.c-account-note-form textarea {
+  width: 100%;
+  resize: vertical;
+  border: var(--border);
+  border-radius: var(--border-radius);
+  color: var(--color-input-fg);
+  background: var(--color-input-bg);
+  padding: var(--spacing-q) var(--spacing-01);
+}
+
+.c-account-note-form .c-message {
+  width: 100%;
+}
+
+.c-account-note-form-footer {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.c-account-note-form-loading {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-02);
+}

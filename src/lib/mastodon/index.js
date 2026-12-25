@@ -8,6 +8,7 @@ const LOCAL_STORAGE_KEY = "FEDERIKE_MASTODON_APP";
 const WEBSITE = process.env.REACT_APP_WEBSITE_URL;
 const SCOPES = [
   "read:accounts",
+  "write:accounts",
   "read:follows",
   "write:follows",
   "read:lists",

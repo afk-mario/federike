@@ -5,6 +5,7 @@ import { getEmptyImage } from "react-dnd-html5-backend";
 
 import ListTags from "./lists-tags";
 import FollowingRowAvatar from "./avatar";
+import FollowingRowNote from "./note";
 
 import "./styles.css";
 
@@ -97,6 +98,7 @@ function FollowingRow({
     >
       <div className="c-following-row-content | cluster">
         <FollowingRowAvatar
+          accountId={id}
           username={username}
           avatar={avatar}
           note={note}

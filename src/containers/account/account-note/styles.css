@@ -1,0 +1,11 @@
+.c-account-note {
+  max-width: 30ch;
+  border-bottom: var(--border);
+  padding: var(--spacing-01) var(--spacing-02);
+}
+
+.c-account-note-text {
+  max-height: 30vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
