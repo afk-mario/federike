@@ -73,6 +73,14 @@ header.c-list-row-header {
   border-bottom: var(--border);
 }
 
+.c-list-row-exclusive {
+  flex: 0 0 auto;
+}
+
+.c-list-row[data-open="true"] .c-list-row-exclusive {
+  border-bottom: var(--border);
+}
+
 .c-list-row form {
   background-color: var(--color-bg);
 }

@@ -6,7 +6,8 @@ import { useUpdateList, useInvalidateListUpdate } from "api/lists";
 
 import "./styles.css";
 
-function ListEditForm({ listId, title, onSuccess, children }) {
+function ListEditForm({ listId, title, exclusive, onSuccess, children }) {
+  const supportsExclusive = typeof exclusive === "boolean";
   const { register, handleSubmit } = useForm();
   const queryClient = useQueryClient();
   const invalidate = useInvalidateListUpdate();
@@ -28,6 +29,7 @@ function ListEditForm({ listId, title, onSuccess, children }) {
         queryClient.setQueryData(["list", variables.listId], (old) => ({
           ...old,
           title: variables.title,
+          exclusive: variables.exclusive,
         }));
 
         queryClient.setQueryData(["lists"], (old) =>
@@ -36,6 +38,7 @@ function ListEditForm({ listId, title, onSuccess, children }) {
               return {
                 ...item,
                 title: variables.title,
+                exclusive: variables.exclusive,
               };
             }
             return {
@@ -57,7 +60,11 @@ function ListEditForm({ listId, title, onSuccess, children }) {
   });
 
   const onSubmit = (variables) => {
-    mutation.mutate({ listId, title: variables.title });
+    mutation.mutate({
+      listId,
+      title: variables.title,
+      exclusive: supportsExclusive ? variables.exclusive : undefined,
+    });
   };
 
   return (
@@ -72,10 +79,21 @@ function ListEditForm({ listId, title, onSuccess, children }) {
         placeholder="List title"
         {...register("title")}
       />
+      {supportsExclusive ? (
+        <label className="c-list-edit-form-exclusive | cluster">
+          <input
+            name="exclusive"
+            type="checkbox"
+            defaultChecked={exclusive}
+            {...register("exclusive")}
+          />
+          <span>Hide members in Home</span>
+        </label>
+      ) : null}
       <footer className="c-list-edit-form-footer | cluster">
         {children}
         <button type="submit" disabled={mutation.isLoading}>
-          rename
+          save
         </button>
       </footer>
     </form>
@@ -85,11 +103,13 @@ function ListEditForm({ listId, title, onSuccess, children }) {
 ListEditForm.propTypes = {
   listId: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
+  exclusive: PropTypes.bool,
   onSuccess: PropTypes.func,
   children: PropTypes.node,
 };
 
 ListEditForm.defaultProps = {
+  exclusive: undefined,
   onSuccess: () => {},
   children: null,
 };
