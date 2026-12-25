@@ -120,8 +120,8 @@ export function useUpdateList(props = {}) {
   const { client } = useFetch();
 
   return useMutation({
-    mutationFn: ({ listId, title, repliesPolicy }) =>
-      updateList({ client, listId, title, repliesPolicy }),
+    mutationFn: ({ listId, title, repliesPolicy, exclusive }) =>
+      updateList({ client, listId, title, repliesPolicy, exclusive }),
     ...config,
   });
 }

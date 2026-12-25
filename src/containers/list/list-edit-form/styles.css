@@ -4,9 +4,13 @@
   width: 100%;
 }
 
-.c-list-edit-form input {
+.c-list-edit-form input[type="text"] {
   flex: 1 1 auto;
   width: 100%;
+}
+
+.c-list-edit-form-exclusive {
+  --space: var(--spacing-h);
 }
 
 .c-list-edit-form-footer {

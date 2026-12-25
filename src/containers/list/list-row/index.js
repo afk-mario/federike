@@ -17,7 +17,7 @@ import ListRemoveSelectedButton from "../list-remove-selected-button";
 
 import "./styles.css";
 
-function ListRow({ title, id: listId, selectedItems }) {
+function ListRow({ title, id: listId, exclusive, selectedItems }) {
   const { data } = useGetListAccounts({ listId });
   const [open, setOpen] = React.useState(false);
   const [action, setAction] = React.useState(null);
@@ -78,6 +78,16 @@ function ListRow({ title, id: listId, selectedItems }) {
                   </span>
                 </DisclosureButton>
               </Collapsible.Trigger>
+              {exclusive ? (
+                <span
+                  className="c-list-row-exclusive | icon"
+                  role="img"
+                  aria-label="Members hidden in Home"
+                  title="Members hidden in Home"
+                >
+                  ∅
+                </span>
+              ) : null}
               <span className="c-list-row-label">
                 <span className="redacted">{title}</span>
               </span>
@@ -102,6 +112,7 @@ function ListRow({ title, id: listId, selectedItems }) {
               <ListEditForm
                 listId={listId}
                 title={title}
+                exclusive={exclusive}
                 onSuccess={() => {
                   setOpen(false);
                 }}
@@ -143,7 +154,12 @@ function ListRow({ title, id: listId, selectedItems }) {
 ListRow.propTypes = {
   title: PropTypes.string.isRequired,
   id: PropTypes.string.isRequired,
+  exclusive: PropTypes.bool,
   selectedItems: PropTypes.instanceOf(Set).isRequired,
+};
+
+ListRow.defaultProps = {
+  exclusive: undefined,
 };
 
 export default ListRow;

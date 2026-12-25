@@ -19,10 +19,17 @@ export async function createList({ client, title, repliesPolicy }) {
   });
 }
 
-export async function updateList({ client, listId, title, repliesPolicy }) {
+export async function updateList({
+  client,
+  listId,
+  title,
+  repliesPolicy,
+  exclusive,
+}) {
   return client.put(`lists/${listId}`, {
     title,
     replies_policy: repliesPolicy,
+    exclusive,
   });
 }
 
